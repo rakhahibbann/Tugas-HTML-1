@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contoh Layout Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Blokees OFC Store</h1>
+        <img src="https://cdn1.sgliteasset.com/KidsHeaven/images/brand/brand-14937/fSXoQ9dw6676521f85ea0_1719030303.png" style="width: 185px;" alt="Logo Blokees OFC Store">
+        <p>Figure Open For Check Terpercaya</p>
+    </header>
+
+<nav>
+    <div class="navbar">
+
+    <div class="dropdown">
+        <button class="dropbtn">Shop</button>
+        <div class="dropdown-content">
+            <a href="#">Blokees OFC</a>
+            <a href="#">Blokees Segel</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Diskon</button>
+        <div class="dropdown-content">
+            <a href="#">Promo</a>
+            <a href="#">Voucher</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <input type="text" placeholder="Cari produk...">
+        <button type="submit">Cari</button>
+        <aside class ="cart">
+            <button class="cart-btn">Keranjang</button>
+        </aside>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Informasi</button>
+        <div class="dropdown-content">
+            <a href="#">Tentang Kami</a>
+            <a href="#">Kebijakan Privasi</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Lokasi Toko</button>
+        <div class="dropdown-content">
+            <a href="#">Online</a>
+            <a href="#">Offline</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Release</button>
+        <div class="dropdown-content">
+            <a href="#">Terbaru</a>
+            <a href="#">Populer</a>
+        </div>
+    </div>
+
+    <div class="dropdown">
+        <button class="dropbtn">Kontak</button>
+        <div class="dropdown-content">
+            <a href="#">WhatsApp</a>
+            <a href="#">Email</a>
+        </div>
+    </div>
+
+</div>
+</nav>
+
+<!-- SCRIPT WAJIB -->
+<script>
+document.querySelectorAll('.dropbtn').forEach(button => {
+    button.addEventListener('click', function() {
+        this.parentElement.classList.toggle('active');
+    });
+});
+</script>
+
+</body>
+</html>

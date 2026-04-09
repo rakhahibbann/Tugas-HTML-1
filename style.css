@@ -1,0 +1,92 @@
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+/* Header */
+header {
+    background-color: #f0792f;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header img {
+    margin: 10px 0;
+}
+
+/* Navbar utama */
+.navbar {
+    background-color: #ff9148;
+    display: flex;
+    justify-content: center; /* INI KUNCINYA */
+    padding: 10px;
+}
+/* Link biasa */
+.navbar a, .dropbtn {
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Hover */
+.navbar a:hover, .dropbtn:hover {
+    color: rgb(0, 0, 0);
+}
+
+/* Dropdown container */
+.dropdown {
+    position: relative;
+}
+
+/* Isi dropdown */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 200px;
+    top: 40px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+
+/* Link dalam dropdown */
+.dropdown-content a {
+    display: block;
+    color: black;
+    padding: 10px;
+}
+
+/* Hover dropdown item */
+.dropdown-content a:hover {
+    background-color: #bbb;
+}
+
+/* MUNCUL SAAT DIKLIK */
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+.container {
+    display: flex;
+    justify-content: flex-start; /* pindah ke kiri */
+    align-items: center;
+    gap: 5px; /* jarak antar elemen */
+    margin-left: 20px; /* biar nggak nempel pinggir */
+}
