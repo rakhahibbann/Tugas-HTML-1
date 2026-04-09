@@ -1,52 +1,125 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contoh Layout Website</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Blokees OFC Store</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    background-color: #f0792f;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header img {
+    margin: 10px 0;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #ff9148;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    gap: 10px;
+}
+
+/* LINK */
+.navbar a, .dropbtn {
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* HOVER */
+.navbar a:hover, .dropbtn:hover {
+    color: black;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+/* ISI DROPDOWN */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 200px;
+    top: 40px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+/* ITEM */
+.dropdown-content a {
+    display: block;
+    color: black;
+    padding: 10px;
+}
+
+/* HOVER ITEM */
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+/* AKTIF */
+.dropdown.active .dropdown-content {
+    display: block;
+}
+</style>
+
 </head>
+
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>Blokees OFC Store</h1>
-        <img src="https://cdn1.sgliteasset.com/KidsHeaven/images/brand/brand-14937/fSXoQ9dw6676521f85ea0_1719030303.png" style="width: 185px;" alt="Logo Blokees OFC Store">
-        <p>Figure Open For Check Terpercaya</p>
-    </header>
+<header>
+    <h1>Blokees OFC Store</h1>
+    <img src="https://cdn1.sgliteasset.com/KidsHeaven/images/brand/brand-14937/fSXoQ9dw6676521f85ea0_1719030303.png" style="width: 185px;" alt="Logo Blokees OFC Store">>
+    <p>Figure Open For Check Terpercaya</p>
+</header>
 
-<nav>
-    <div class="navbar">
+<div class="navbar">
 
     <div class="dropdown">
         <button class="dropbtn">Shop</button>
         <div class="dropdown-content">
-            <a href="#">Blokees OFC</a>
-            <a href="#">Blokees Segel</a>
+            <a href="#">Blokee Promo</a>
+            <a href="#">Blokee Voucher</a>
         </div>
     </div>
 
     <div class="dropdown">
         <button class="dropbtn">Diskon</button>
         <div class="dropdown-content">
-            <a href="#">Promo</a>
-            <a href="#">Voucher</a>
+            <a href="#">Diskon Harian</a>
+            <a href="#">Flash Sale</a>
         </div>
-    </div>
-
-    <div class="container">
-        <input type="text" placeholder="Cari produk...">
-        <button type="submit">Cari</button>
-        <aside class ="cart">
-            <button class="cart-btn">Keranjang</button>
-        </aside>
     </div>
 
     <div class="dropdown">
         <button class="dropbtn">Informasi</button>
         <div class="dropdown-content">
             <a href="#">Tentang Kami</a>
-            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Kebijakan</a>
         </div>
     </div>
 
@@ -75,13 +148,31 @@
     </div>
 
 </div>
-</nav>
 
-<!-- SCRIPT WAJIB -->
+<!-- SCRIPT -->
 <script>
 document.querySelectorAll('.dropbtn').forEach(button => {
-    button.addEventListener('click', function() {
-        this.parentElement.classList.toggle('active');
+    button.addEventListener('click', function(e) {
+        e.stopPropagation();
+
+        let dropdown = this.parentElement;
+
+        // Tutup semua dropdown lain
+        document.querySelectorAll('.dropdown').forEach(item => {
+            if (item !== dropdown) {
+                item.classList.remove('active');
+            }
+        });
+
+        // Toggle dropdown ini
+        dropdown.classList.toggle('active');
+    });
+});
+
+// Klik luar = tutup semua
+document.addEventListener('click', function() {
+    document.querySelectorAll('.dropdown').forEach(item => {
+        item.classList.remove('active');
     });
 });
 </script>
